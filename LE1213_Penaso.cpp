@@ -1,0 +1,57 @@
+#include <stdio.h>
+
+int main() {
+    FILE *fp;
+    char name[50], course[50];
+    int age, numStudents;
+    
+    fp = fopen("student_records.txt", "w");
+    if (fp == NULL) {
+        printf("Error opening file!\n");
+        return 1;
+    }
+
+    printf("How many student records do you want to store? ");
+    scanf("%d", &numStudents);
+
+    getchar();
+
+    for (int i = 1; i <= numStudents; i++) {
+        printf("\n--- Student %d ---\n", i);
+
+        printf("Enter Name: ");
+        fgets(name, sizeof(name), stdin);
+
+        printf("Enter Age: ");
+        scanf("%d", &age);
+        getchar();
+
+        printf("Enter Course: ");
+        fgets(course, sizeof(course), stdin);
+
+        fprintf(fp, "Name: %s", name);
+        fprintf(fp, "Age: %d\n", age);
+        fprintf(fp, "Course: %s\n", course);
+        fprintf(fp, "-------------------------\n");
+    }
+
+    fclose(fp);
+
+    fp = fopen("student_records.txt", "r");
+    if (fp == NULL) {
+        printf("Error reading file!\n");
+        return 1;
+    }
+
+    printf("\n\n=== Stored Student Records ===\n\n");
+
+    char line[200];
+    while (fgets(line, sizeof(line), fp) != NULL) {
+        printf("%s", line);
+    }
+
+    fclose(fp);
+
+    return 0;
+}
+
